@@ -2,109 +2,73 @@
 
 ### AI-Powered Placement Preparation Ecosystem for College Students
 
-> **EduPro AI is an academic research prototype that explores how AI can make college placement preparation more personalized, structured, and actionable.**
+> EduPro AI is an academic research prototype that explores how AI can make college placement preparation more personalized, structured, and actionable.
 
 ---
 
 ## 🚀 Live Working Prototype
 
-**Live Website:**
-👉 **https://edupro-7loib1tyj-swyams-projects-a0847870.vercel.app/**
+**Live Website:** https://edupro-7loib1tyj-swyams-projects-a0847870.vercel.app/
 
-> **Note:** EduPro AI is a **fully working prototype within its current scope**, but it is **not a production-ready commercial product**. It was developed as part of an academic research project by a 3-person team.
+**GitHub Repository:** https://github.com/swyam1104/EDU_PRO
+
+EduPro AI is a fully working prototype within its current scope, but it is not a production-ready commercial product. It was developed as part of an academic research project by a 3-person team.
 
 ---
 
 ## 📌 Project Overview
 
-College students preparing for placements often use multiple disconnected platforms for:
+College students preparing for placements often use multiple disconnected platforms for DSA and technical preparation, interview practice, resume building, learning resources, company-specific preparation, mock interviews, placement information, and career guidance.
 
-* DSA and technical preparation
-* Interview preparation
-* Resume building
-* Learning resources
-* Company-specific preparation
-* Mock interviews
-* Placement information
-* Career guidance
+Despite having access to a large number of resources, students often struggle with a more fundamental question: **what should I focus on next to become placement-ready?**
 
-Despite having access to a large number of resources, students often struggle with a fundamental question:
-
-> **"What should I focus on next to become placement-ready?"**
-
-**EduPro AI** was created to explore this problem.
-
-It brings multiple placement-preparation workflows into one AI-powered ecosystem, providing students with personalized guidance, interview practice, resume optimization, learning roadmaps, study assistance, and placement intelligence.
+EduPro AI was built to explore that problem — bringing multiple placement-preparation workflows into one AI-powered ecosystem, with the goal of giving students personalized guidance, interview practice, resume optimization, learning roadmaps, and placement intelligence in one place instead of scattered across a dozen tabs.
 
 ---
 
-# 🎯 Problem Statement
+## 🎯 Problem Statement
 
-Placement preparation is often:
+Placement preparation is typically:
 
-* Fragmented across multiple platforms
-* Generic rather than personalized
-* Difficult to prioritize
-* Dependent on peer guidance or mentors
-* Lacking continuous feedback
+- Fragmented across multiple platforms
+- Generic rather than personalized
+- Difficult to prioritize
+- Dependent on peer guidance or mentors
+- Lacking continuous feedback
 
-Students may know **what resources exist**, but often don't know:
+Students often know *what resources exist*, but not what their current weaknesses are, what to learn next, which companies they're realistically prepared for, how to improve their interview performance, or whether their preparation is actually progressing.
 
-* What their current weaknesses are
-* What they should learn next
-* Which companies they are realistically prepared for
-* How to improve their interview performance
-* Whether their preparation is actually progressing
-
-### Product Question
-
-> **How might we use AI to make placement preparation more personalized, structured, and actionable for college students?**
+**Product question:** How might we use AI to make placement preparation more personalized, structured, and actionable for college students?
 
 ---
 
-# 🔎 Research & Discovery
+## 🔎 Research & Discovery
 
-EduPro AI was developed as part of an **academic research project** focused on understanding the challenges students face during placement preparation.
+EduPro AI was developed as part of an academic research project focused on understanding the challenges students face during placement preparation — exploring student needs, existing placement-preparation workflows, and where AI could provide meaningful assistance.
 
-The project involved exploring student needs, placement-preparation workflows, and opportunities where AI could provide meaningful assistance.
+### User Testing
 
-## 👥 User Testing
+The prototype was tested with approximately **80–100 college students**, evaluating the product concept, user experience, major product flows, AI feature usefulness, interface usability, friction points, and areas for future improvement. This represents early-stage prototype validation, not large-scale product-market validation.
 
-The prototype was tested with approximately:
+### What Students Told Us
 
-### **80–100 college students**
+Testing surfaced a consistent, if qualitative, signal rather than a single metric: students said the underlying idea was genuinely worth building, but that they'd only actually adopt and stick with it if the product felt credible and genuine rather than like another generic tool competing for their attention. Among students who used the prototype, feedback was positive — and several specifically reported that it helped them prepare for technical interview rounds, which was the clearest and most concrete signal from testing about where the product was creating real value, as opposed to feedback about the concept in general.
 
-Testing was used to evaluate:
-
-* Product concept
-* User experience
-* Major product flows
-* AI feature usefulness
-* Interface usability
-* User friction
-* Areas for future improvement
-
-This testing represents **early-stage prototype validation**, not large-scale product-market validation.
+That specific finding — technical interview preparation being the capability students pointed to unprompted — directly shaped how we think about prioritization if this were developed further (see *Product Decisions & Trade-offs* below).
 
 ---
 
-# 💡 Product Insight
+## 💡 Product Insight
 
-A key insight behind the product was:
+A key insight behind the product: **students don't necessarily need more preparation resources — they need better direction through the resources they already have.**
 
-> **Students don't necessarily need more preparation resources. They need better direction through the resources they already have.**
-
-This led to the idea of creating a personalized AI-powered placement ecosystem that can help students:
-
-**Assess → Prioritize → Act → Practice → Measure → Improve**
+This led to the idea of a personalized AI-powered placement ecosystem built around one loop: **Assess → Prioritize → Act → Practice → Measure → Improve.**
 
 ---
 
-# 🧠 Product Vision
+## 🧠 Product Vision
 
-EduPro AI explores the concept of a **personalized placement copilot** for college students.
-
-Instead of requiring students to independently navigate multiple disconnected tools, the product brings several stages of the placement journey into one experience.
+EduPro AI explores the concept of a personalized placement copilot for college students — bringing several stages of the placement journey into one experience instead of requiring students to independently navigate multiple disconnected tools.
 
 ### Core Product Loop
 
@@ -128,126 +92,29 @@ Determine the Next Best Action
 
 ---
 
-# 🤖 AI Agent Ecosystem
+## 🤖 AI Agent Ecosystem
 
-EduPro AI uses a specialized AI-agent approach where different AI capabilities are designed around different student needs.
+EduPro AI uses a specialized AI-agent approach, where different AI capabilities are built around different student needs. All seven were built and shipped in the prototype; testing feedback (above) points toward which ones carry the clearest validated value, which is discussed honestly in *Product Decisions & Trade-offs*.
 
-## 💬 1. Placement Mentor
+**1. Placement Mentor** — A personalized AI assistant for placement guidance, career questions, and student-context-aware recommendations.
 
-A personalized AI assistant designed to help students navigate their placement journey.
+**2. Prep Agent** — Company-specific and role-specific preparation: technical roadmaps, role-based guidance, and mock interview strategy.
 
-### Capabilities
+**3. Echo Coach** — An AI-powered mock interview simulator for technical and HR interview scenarios, with AI-generated questions and performance feedback. Along with Prep Agent, this is the capability testing feedback pointed to most directly.
 
-* Placement guidance
-* Career-related questions
-* Personalized recommendations
-* Placement strategy
-* Student-context-aware assistance
+**4. Forge Builder** — Resume and professional-profile assistant: ATS-oriented improvements, keyword enhancement, and LinkedIn profile guidance.
 
----
+**5. Mentor AI** — A personalized learning-roadmap assistant for skill-gap identification, topic prioritization, and curriculum-gap analysis.
 
-## 🛡️ 2. Prep Agent
+**6. Scribe AI** — Notes and documentation assistant: smart notes generation, exam-ready summaries, and study material synthesis.
 
-An AI assistant focused on company-specific and role-specific preparation.
-
-### Capabilities
-
-* Company-specific preparation
-* Technical preparation roadmaps
-* Role-based guidance
-* Mock interview preparation
-* Interview strategy
-* Preparation recommendations
+**7. Astra** — A placement-intelligence concept exploring skill-demand forecasting and recruitment trend analysis.
 
 ---
 
-## 🎙️ 3. Echo Coach
+## 🎯 Placement Readiness
 
-An AI-powered mock interview simulator designed to help students practice realistic interview scenarios.
-
-### Capabilities
-
-* Technical interview simulation
-* HR interview simulation
-* AI-generated interview questions
-* Interview feedback
-* Performance-oriented recommendations
-
----
-
-## 🔧 4. Forge Builder
-
-An AI-powered resume and professional-profile assistant.
-
-### Capabilities
-
-* Resume optimization
-* ATS-oriented improvements
-* Resume feedback
-* Keyword enhancement
-* LinkedIn profile guidance
-* Personal branding recommendations
-
----
-
-## 📚 5. Mentor AI
-
-A personalized learning-roadmap assistant.
-
-### Capabilities
-
-* Skill-gap identification
-* Personalized learning paths
-* Topic prioritization
-* Curriculum-gap analysis
-* Skill tracking
-* Topic mastery recommendations
-
----
-
-## 📄 6. Scribe AI
-
-An AI-powered notes and documentation assistant.
-
-### Capabilities
-
-* Smart notes generation
-* Technical documentation
-* Exam-ready summaries
-* Study material synthesis
-* Structured learning assistance
-
----
-
-## 📈 7. Astra
-
-A placement-intelligence and trend-analysis concept designed to help students understand the changing recruitment landscape.
-
-### Capabilities
-
-* Placement trend analysis
-* Skill-demand forecasting
-* Recruitment trends
-* Market intelligence
-* Career-related insights
-
----
-
-# 🎯 Placement Readiness
-
-One of the central product concepts is the **Placement Readiness Score**.
-
-The goal is to provide students with a more holistic understanding of their preparation instead of treating preparation as a collection of disconnected activities.
-
-The dashboard brings together:
-
-* Placement Readiness Score
-* AI Agent Hub
-* Personalized analytics
-* Smart alerts
-* Career progress tracking
-* Preparation activities
-* AI-powered recommendations
+A central product concept is the **Placement Readiness Score** — a way to give students a holistic view of their preparation instead of a collection of disconnected activities. The dashboard brings together the readiness score, the AI agent hub, personalized analytics, smart alerts, career progress tracking, and AI-powered recommendations.
 
 ### Readiness Loop
 
@@ -271,92 +138,35 @@ The dashboard brings together:
 
 ---
 
-# 🖥️ Product Experience
+## 🖥️ Product Experience
 
-The product is centered around a personalized student dashboard.
-
-### Key experience areas
-
-* Placement Readiness
-* AI Agent Hub
-* Personalized Analytics
-* Smart Alerts
-* Career Progress
-* Preparation Assistance
-* AI-powered Recommendations
-
-The frontend was designed to make multiple AI capabilities feel like **one cohesive product experience rather than a collection of unrelated AI tools**.
+The product is centered around a personalized student dashboard covering placement readiness, the AI agent hub, personalized analytics, smart alerts, career progress, preparation assistance, and AI-powered recommendations. The frontend was designed to make multiple AI capabilities feel like one cohesive product experience rather than a collection of unrelated AI tools.
 
 ---
 
-# 👥 Team & My Role
+## 👥 Team & My Role
 
-EduPro AI was developed by a **3-person team** as part of an academic research project.
+EduPro AI was developed by a 3-person team as part of an academic research project.
 
-### My primary contributions were:
+**My primary contributions:**
 
-#### 🧠 Product Planning & Concept Generation
+**Product Planning & Concept Generation** — contributed to the initial product concept, planned the overall product experience, helped define the problem and proposed solution, structured major product flows, and thought through the student journey.
 
-* Contributed to the initial product concept
-* Planned the overall product experience
-* Helped define the problem and proposed solution
-* Structured major product flows
-* Thought through the student journey
-* Contributed to feature and experience decisions
+**UX & Frontend Direction** — developed the frontend/product experience direction, planned user-facing flows, structured the dashboard experience, and worked on information architecture and interface hierarchy.
 
-#### 🎨 UX & Frontend Direction
+**Frontend Development** — responsible for the majority of the frontend implementation: React development, TypeScript implementation, UI development, frontend architecture, product-flow implementation, AI-service integration, debugging, and iterative improvement.
 
-* Developed the frontend/product experience direction
-* Planned user-facing flows
-* Structured the dashboard experience
-* Designed the interaction between students and AI agents
-* Worked on information architecture and interface hierarchy
-
-#### 💻 Frontend Development
-
-I was responsible for the **majority of the frontend implementation**, including:
-
-* React development
-* TypeScript implementation
-* UI development
-* Frontend architecture
-* Product-flow implementation
-* AI-service integration
-* Debugging
-* Iterative improvements
-
-#### 🤝 Team Collaboration
-
-The project was built collaboratively with two teammates who contributed to other parts of the technical and AI implementation.
-
-My primary ownership was concentrated around:
-
-> **Product planning + concept generation + frontend/product experience + majority of frontend implementation**
+**Team Collaboration** — built collaboratively with two teammates who contributed to other parts of the technical and AI implementation. My ownership was concentrated around product planning, concept generation, frontend/product experience, and the majority of frontend implementation.
 
 ---
 
-# 🤖 AI-Assisted Development
+## 🤖 AI-Assisted Development
 
-AI coding tools were used during development to accelerate implementation.
-
-However, AI was treated as a **development accelerator rather than a replacement for product ownership**.
-
-My responsibilities included:
-
-* Defining product requirements
-* Deciding what the product should do
-* Planning user flows
-* Designing the intended user experience
-* Directing frontend implementation
-* Reviewing AI-generated code
-* Modifying and integrating generated code
-* Debugging implementation issues
-* Making product and UX decisions
-* Ensuring the final implementation matched the intended product experience
+AI coding tools were used during development to accelerate implementation, but treated as a development accelerator rather than a replacement for product ownership. My responsibilities included defining product requirements, deciding what the product should do, planning user flows, designing the intended user experience, directing frontend implementation, reviewing and integrating AI-generated code, debugging, and making the product and UX decisions that shaped the final implementation.
 
 ---
 
-# 🏗️ Technical Architecture
+## 🏗️ Technical Architecture
 
 ```text
                          USER
@@ -387,251 +197,93 @@ My responsibilities included:
 
 ---
 
-# 🛠️ Technology Stack
+## 🛠️ Technology Stack
 
-### Frontend
-
-* React.js
-* TypeScript
-* Tailwind CSS
-
-### Backend / Infrastructure
-
-* Firebase
-* Node.js
-
-### AI
-
-* Google Gemini API
-* AI-powered specialized workflows
-* Multi-agent architecture
-
-### Authentication
-
-* Google SSO
-
-### Database
-
-* Firebase Firestore
-
-### Deployment
-
-* Vercel
+**Frontend:** React.js, TypeScript, Tailwind CSS
+**Backend / Infrastructure:** Firebase, Node.js
+**AI:** Google Gemini API, multi-agent architecture
+**Authentication:** Google SSO
+**Database:** Firebase Firestore
+**Deployment:** Vercel
 
 ---
 
-# 🔐 Authentication & Personalization
+## 🔐 Authentication & Personalization
 
-The deployed prototype includes **working Google authentication**.
-
-The application supports personalized experiences through:
-
-* Google sign-in
-* Student profiles
-* Personalized AI interactions
-* Persistent student information
-* Progress tracking
-* Student-context-aware experiences
+The deployed prototype includes working Google authentication, supporting personalized experiences through Google sign-in, student profiles, persistent student information, progress tracking, and student-context-aware AI interactions.
 
 ---
 
-# 🧪 Prototype Testing
+## 🧪 Prototype Testing
 
-The prototype was tested with approximately **80–100 students**.
-
-The testing focused on:
-
-### Usability
-
-Could students understand and navigate the product?
-
-### Relevance
-
-Did the AI capabilities address meaningful placement-preparation needs?
-
-### Experience
-
-Did combining multiple preparation workflows create a more coherent experience?
-
-### Friction
-
-Where did students encounter confusion or difficulty?
-
-### Product Opportunity
-
-Which parts of the product appeared most useful and worth developing further?
+The prototype was tested with approximately 80–100 students, focused on usability (could students understand and navigate the product), relevance (did the AI capabilities address meaningful needs), experience (did combining multiple preparation workflows create a coherent whole), friction (where did students get stuck), and product opportunity (which parts seemed most worth developing further). See *What Students Told Us* above for what testing actually surfaced.
 
 ---
 
-# 📊 Product Success Metrics
+## 📊 Product Success Metrics
 
-If EduPro AI were developed beyond the prototype stage, success would need to be measured through more than feature usage.
+If EduPro AI were developed beyond the prototype stage, success would need to be measured through more than feature usage — the product should ultimately determine whether it helps students make measurable progress toward placement readiness.
 
-The product should ultimately determine whether it actually helps students make measurable progress toward placement readiness.
+**Activation:** profile completion, initial readiness assessment, first AI interaction, first recommended action completed
+**Engagement:** preparation sessions, AI-agent usage, mock interviews completed, learning activities completed, recommended tasks completed
+**Retention:** weekly active students, returning users, preparation consistency, repeat AI usage
+**Outcome:** skill improvement, interview performance improvement, resume improvement, interview progression, placement progression
 
-## Activation
-
-* Profile completion
-* Initial readiness assessment
-* First AI interaction
-* First recommended action completed
-
-## Engagement
-
-* Preparation sessions
-* AI-agent usage
-* Mock interviews completed
-* Learning activities completed
-* Recommended tasks completed
-
-## Retention
-
-* Weekly active students
-* Returning users
-* Preparation consistency
-* Repeat AI usage
-
-## Outcome Metrics
-
-* Skill improvement
-* Interview performance improvement
-* Resume improvement
-* Interview progression
-* Placement progression
-
-> These are proposed product metrics for future development and should not be interpreted as measured outcomes from the current prototype.
+*These are proposed metrics for future development, not measured outcomes from the current prototype — the one directional outcome signal we do have (students reporting the tool helped with technical interview rounds) is covered above under What Students Told Us.*
 
 ---
 
-# 🧠 Product Decisions & Trade-offs
+## 🧠 Product Decisions & Trade-offs
 
-One of the key lessons from building EduPro AI was:
+The clearest lesson from building EduPro AI wasn't abstract — it came directly from what testing actually showed. We built seven distinct AI capabilities across the full placement journey, from resume review to interview simulation to learning roadmaps. But when students described what actually helped them, the feedback wasn't diffuse across all seven — it concentrated specifically on technical interview preparation and simulation (Prep Agent and Echo Coach). That's a real, if qualitative, signal that the breadth of the ecosystem wasn't what created value; a narrower slice of it was.
 
-> **More features do not automatically create a better product.**
+If developed further, that evidence — not a general instinct that "more features aren't always better" — is what would drive prioritization. Rather than expanding the agent ecosystem, the next phase would concentrate on deepening the interview-preparation experience specifically: more realistic simulation, better feedback quality, and tighter integration with a student's actual target companies and roles. The other capabilities (resume review, learning roadmaps, notes synthesis) remain real, built, working features — but the evidence points to interview preparation as where the product's core value actually lives.
 
-The prototype explored multiple placement-related use cases through specialized AI capabilities.
-
-However, if the product were developed further, the next phase would require sharper prioritization around the core student problem:
-
-> **"What should I do next to become placement-ready?"**
-
-The product could increasingly focus on:
-
-**Assess → Prioritize → Act → Practice → Measure → Improve**
-
-Future prioritization would consider:
-
-* User value
-* Problem frequency
-* Potential impact
-* Technical feasibility
-* Adoption potential
-* Differentiation
-* Ability to measure outcomes
+Future prioritization more broadly would weigh user value, problem frequency, potential impact, technical feasibility, adoption potential, differentiation, and — critically, given how thin our current outcome data is — how measurable the impact of any given feature actually is before investing further.
 
 ---
 
-# 🚧 Current Limitations
+## 🚧 Current Limitations
 
 EduPro AI should be evaluated within the context in which it was created.
 
-### Academic Prototype
+**Academic prototype** — developed for academic research and demonstration, not as a commercial startup.
+**Early-stage validation** — tested with approximately 80–100 students; this does not constitute large-scale product-market validation, and the positive feedback described above is directional and qualitative, not a measured statistic.
+**Limited longitudinal data** — the project doesn't provide long-term evidence of retention or sustained improvement in placement outcomes.
+**AI reliability** — AI-generated recommendations and assessments would need additional validation, evaluation, and guardrails before use in a high-stakes production environment.
+**Production readiness** — the current deployment is a working prototype, not production-hardened infrastructure.
 
-The product was developed for academic research and demonstration rather than as a commercial startup.
-
-### Early-Stage Validation
-
-The prototype was tested with approximately 80–100 students, but this does not constitute large-scale product-market validation.
-
-### Limited Longitudinal Data
-
-The current project does not provide long-term evidence of retention or improvement in placement outcomes.
-
-### AI Reliability
-
-AI-generated recommendations and assessments would require additional validation, evaluation, and guardrails before being used in a high-stakes production environment.
-
-### Production Readiness
-
-The current deployment is a working prototype and is **not production-hardened infrastructure**.
-
-### Outcome Validation
-
-The most important unanswered question is:
-
-> **Does EduPro AI measurably improve students' placement preparation and outcomes?**
-
-Answering this would require larger-scale experimentation and longitudinal measurement.
+The most important open question: **does EduPro AI measurably improve students' placement preparation and outcomes, at a scale beyond what 80–100 students in a single testing round can tell us?** Answering that would require larger-scale, longer-term experimentation.
 
 ---
 
-# 🚀 Future Product Direction
+## 🚀 Future Product Direction
 
-If developed beyond the current prototype, potential areas of exploration include:
+If developed beyond the current prototype:
 
-### 🎯 Personalized Next-Best Action
-
-Move beyond simply presenting information and recommend:
-
-> **"This is the highest-value action you should take next."**
-
-### 📈 Adaptive Placement Readiness
-
-Continuously update readiness based on:
-
-* Skill development
-* Practice performance
-* Interview performance
-* Resume improvements
-* Learning activity
-
-### 🎙️ Advanced Interview Simulation
-
-Explore more realistic voice-based and conversational interview experiences.
-
-### 💻 AI Coding Assessments
-
-Introduce coding assessments based on:
-
-* Target companies
-* Target roles
-* Student skill gaps
-* Interview difficulty
-
-### 📊 Placement Intelligence
-
-Develop deeper insights around:
-
-* Skill demand
-* Recruitment trends
-* Company requirements
-* Role-specific preparation
-
-### 📱 Mobile Experience
-
-Explore a mobile-first experience for frequent preparation, reminders, and progress tracking.
+- **Personalized next-best action** — move beyond presenting information to recommending the single highest-value action a student should take next
+- **Adaptive placement readiness** — continuously updated based on skill development, practice performance, interview performance, and resume improvements
+- **Deeper interview simulation** — more realistic voice-based and conversational interview experiences, building specifically on the capability testing validated most clearly
+- **AI coding assessments** — based on target companies, target roles, and identified skill gaps
+- **Placement intelligence** — deeper insight into skill demand, recruitment trends, and role-specific requirements
+- **Mobile experience** — a mobile-first surface for frequent preparation, reminders, and progress tracking
 
 ---
 
-# 🔮 What I Would Validate Next
+## 🔮 What I Would Validate Next
 
-Rather than immediately adding more features, the next phase should focus on validating the core product hypothesis.
+Rather than immediately adding more features, the next phase should validate the core product hypothesis directly:
 
-### Key questions
-
-1. Does personalized guidance improve preparation consistency?
-2. Do students actually follow AI-generated recommendations?
+1. Does personalized guidance improve preparation consistency, measurably, not just anecdotally?
+2. Do students actually follow AI-generated recommendations, or just read them?
 3. Does a readiness score help students prioritize preparation?
-4. Which AI capability creates the most recurring value?
-5. Does EduPro improve measurable preparation outcomes?
-6. Does personalized preparation improve interview performance?
-7. What makes students return to the product?
-
-These questions would determine the next product iteration.
+4. Given that interview prep was the clearest signal from this round of testing, does that hold up at larger scale — and is it *the* core value, or one of several?
+5. Does EduPro measurably improve interview performance outcomes, not just self-reported confidence?
+6. What specifically makes students return to the product after their first session?
 
 ---
 
-# 🏗️ Product Development Journey
+## 🏗️ Product Development Journey
 
 ```text
 Problem Identification
@@ -659,86 +311,50 @@ Feedback
 Future Iteration
 ```
 
-The project provided hands-on experience across multiple stages of early-stage product development:
-
-* Problem identification
-* User research
-* Product strategy
-* Product planning
-* UX design
-* Frontend development
-* AI integration
-* Prototype deployment
-* User testing
-* Metrics thinking
-* Iteration planning
+This project provided hands-on experience across problem identification, user research, product strategy and planning, UX design, frontend development, AI integration, prototype deployment, user testing, metrics thinking, and iteration planning.
 
 ---
 
-# 💭 Key Takeaways
+## 💭 Key Takeaways
 
-EduPro AI reinforced an important product principle:
+Building EduPro AI reinforced that a product isn't simply a collection of features — it's identifying the right problem, understanding users, making deliberate trade-offs, and being willing to let real feedback narrow the scope rather than expand it. The clearest evidence of that in this project: seven built capabilities, but one concrete, unprompted signal from testers — that interview preparation was what actually helped — pointing toward where the next phase should actually focus.
 
-> **Building a product is not simply about building features.**
+The questions that matter for the next stage aren't *"what other AI features can we add,"* but:
 
-It is about:
-
-* Identifying the right problem
-* Understanding users
-* Making deliberate trade-offs
-* Designing a useful experience
-* Measuring outcomes
-* Learning from feedback
-* Continuously improving the product
-
-The most important questions for the next stage are not:
-
-> *"What other AI features can we add?"*
-
-but:
-
-> **"Which user problem creates the most value?"**
-
-> **"What should we prioritize?"**
-
-> **"How do we know the product is actually helping?"**
-
-> **"What did users teach us that should change our product?"**
+- Which user problem creates the most value?
+- What should we prioritize, based on evidence rather than instinct?
+- How do we know the product is actually helping?
+- What did users teach us that should change the product?
 
 ---
 
-# 📜 Project Information
+## 📜 Project Information
 
-| Category                 | Details                                                                                        |
-| ------------------------ | ---------------------------------------------------------------------------------------------- |
-| **Project**              | EduPro AI                                                                                      |
-| **Type**                 | Academic / Research Prototype                                                                  |
-| **Team Size**            | 3                                                                                              |
-| **Students Tested**      | ~80–100                                                                                        |
-| **Current Status**       | Fully Working Prototype                                                                        |
-| **Deployment**           | Vercel                                                                                         |
-| **Authentication**       | Google SSO                                                                                     |
-| **AI**                   | Google Gemini                                                                                  |
-| **Frontend**             | React + TypeScript + Tailwind CSS                                                              |
-| **Database**             | Firebase Firestore                                                                             |
+| Category | Details |
+|---|---|
+| **Project** | EduPro AI |
+| **Type** | Academic / Research Prototype |
+| **Team Size** | 3 |
+| **Students Tested** | ~80–100 |
+| **Current Status** | Fully Working Prototype |
+| **Deployment** | Vercel |
+| **Authentication** | Google SSO |
+| **AI** | Google Gemini |
+| **Frontend** | React + TypeScript + Tailwind CSS |
+| **Database** | Firebase Firestore |
 | **Primary Contribution** | Product planning, concept generation, UX/frontend direction & majority frontend implementation |
 
 ---
 
-# 🌐 Try EduPro AI
+## 🌐 Try EduPro AI
 
-**Live Working Prototype:**
-👉 **https://edupro-7loib1tyj-swyams-projects-a0847870.vercel.app/**
+**Live Working Prototype:** https://edupro-7loib1tyj-swyams-projects-a0847870.vercel.app/
 
-**GitHub Repository:**
-👉 **https://github.com/swyam1104/EDU_PRO**
 
----
-
-# ❤️ Vision
-
-> ### **Placement readiness is a journey, not a sprint.**
->
-> EduPro AI explores how AI can make that journey more **personalized, structured, and actionable** for college students.
+**GitHub Repository:** https://github.com/swyam1104/EDU_PRO
 
 ---
+
+## ❤️ Vision
+
+Placement readiness is a journey, not a sprint. EduPro AI explores how AI can make that journey more personalized, structured, and actionable for college students — and testing so far suggests that when it works, it's not because it does everything, but because it earns credibility by actually helping with the parts that matter most under pressure: the interview itself.
