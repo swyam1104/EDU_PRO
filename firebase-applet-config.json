@@ -1,0 +1,10 @@
+{
+  "projectId": "edupro-ai",
+  "appId": "1:750074257461:web:20344b031031fc4001917c",
+  "apiKey": "AIzaSyCicyhYWTByAXBbtyS_ybBaJWwT1pjO4k8",
+  "authDomain": "edupro-ai.firebaseapp.com",
+  "firestoreDatabaseId": "(default)",
+  "storageBucket": "edupro-ai.firebasestorage.app",
+  "messagingSenderId": "750074257461",
+  "measurementId": "G-VW55S7ZZTK"
+}

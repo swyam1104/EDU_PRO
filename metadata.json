@@ -1,0 +1,8 @@
+{
+  "name": "EduPro",
+  "description": "Professional AI-powered placement and learning platform for LPU students.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}

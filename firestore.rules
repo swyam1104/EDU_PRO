@@ -1,0 +1,112 @@
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// Collection: users
+// Document ID: {userId} (Firebase Auth UID)
+// Fields:
+//   - uid: string (required) - The unique Firebase Auth ID.
+//   - name: string (required, 1-100 chars) - Full name.
+//   - email: string (required, email format) - University email.
+//   - university: string (optional) - University name.
+//   - branch: string (optional) - Academic branch.
+//   - year: string (optional) - Current year.
+//   - registrationId: string (required, 1-20 chars) - Registration ID.
+//   - isPremium: bool (optional) - Premium status.
+//   - createdAt: timestamp (required) - Creation time.
+//   - updatedAt: timestamp (required) - Last update time.
+//
+// Collection: users/{userId}/chats
+// Document ID: {chatId}
+// Fields:
+//   - role: string (required, 'user' or 'assistant')
+//   - content: string (required, 1-5000 chars)
+//   - timestamp: timestamp (required)
+//
+// ===============================================================
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() &&
+        (get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin' ||
+          (request.auth.token.email == "manusheejaudayakumar@gmail.com" && request.auth.token.email_verified == true));
+    }
+
+    function isValidEmail(email) {
+      return email is string &&
+        email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
+    }
+
+    function isValidString(val, min, max) {
+      return val is string && val.size() >= min && val.size() <= max;
+    }
+
+    function uidNotModified() {
+      return request.resource.data.uid == resource.data.uid;
+    }
+
+    // ===============================================================
+    // Domain Validators
+    // ===============================================================
+
+    function isValidUser(data) {
+      return data.keys().hasAll(['uid', 'name', 'email', 'registrationId', 'createdAt', 'updatedAt']) &&
+             data.uid == request.auth.uid &&
+             isValidString(data.name, 1, 100) &&
+             isValidEmail(data.email) &&
+             isValidString(data.registrationId, 1, 20) &&
+             data.createdAt is timestamp &&
+             data.updatedAt is timestamp &&
+             (!('role' in data) || data.role == 'student' || isAdmin());
+    }
+
+    function isValidMessage(data) {
+      return data.keys().hasAll(['role', 'content', 'timestamp']) &&
+             data.role in ['user', 'assistant'] &&
+             isValidString(data.content, 1, 5000) &&
+             data.timestamp is timestamp;
+    }
+
+    // ===============================================================
+    // Rules
+    // ===============================================================
+
+    match /users/{userId} {
+      // PII Protection: Only owner can read their own profile
+      allow read: if isOwner(userId) || isAdmin();
+      
+      allow create: if isOwner(userId) && isValidUser(request.resource.data);
+      
+      allow update: if isOwner(userId) && 
+                       isValidUser(request.resource.data) && 
+                       uidNotModified() &&
+                       (request.resource.data.role == resource.data.role || isAdmin());
+
+      match /chats/{chatId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidMessage(request.resource.data);
+        allow update, delete: if false; // Chats are immutable for now
+      }
+    }
+
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

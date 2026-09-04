@@ -1,0 +1,43 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Stores detailed information about a student user.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "The unique Firebase Auth ID." },
+        "name": { "type": "string", "description": "Full name of the student." },
+        "email": { "type": "string", "format": "email", "description": "University email address." },
+        "university": { "type": "string", "description": "Name of the university (e.g., LPU)." },
+        "branch": { "type": "string", "description": "Academic branch (e.g., CSE)." },
+        "year": { "type": "string", "description": "Current year of study." },
+        "registrationId": { "type": "string", "description": "University registration ID." },
+        "isPremium": { "type": "boolean", "description": "Whether the user has premium access." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Timestamp when the profile was created." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Timestamp when the profile was last updated." }
+      },
+      "required": ["uid", "name", "email", "registrationId"]
+    },
+    "ChatMessage": {
+      "title": "Chat Message",
+      "description": "A single message in a chat conversation.",
+      "type": "object",
+      "properties": {
+        "role": { "type": "string", "enum": ["user", "assistant"] },
+        "content": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["role", "content", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profile documents."
+    },
+    "/users/{userId}/chats/{chatId}": {
+      "schema": "ChatMessage",
+      "description": "Chat history for a specific user."
+    }
+  }
+}
